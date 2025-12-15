@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Clinic Appointment - Patient Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: var(--gradient-primary);">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-heart-pulse me-2"></i>Patient Portal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-house me-1"></i>Home</a>
+                    </li>
+                </ul>
+                <div class="d-flex ms-auto align-items-center text-white">
+                    <span id="navUser" class="me-3"></span>
+                    <button id="btnLogout" class="btn btn-sm btn-outline-light"><i
+                            class="bi bi-box-arrow-right me-1"></i>Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid my-3">
+        <div id="alertPlaceholder"></div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs" id="userTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-user-dashboard" data-bs-toggle="tab"
+                    data-bs-target="#pane-user-dashboard" type="button" role="tab">
+                    <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-user-appointments" data-bs-toggle="tab"
+                    data-bs-target="#pane-user-appointments" type="button" role="tab">
+                    <i class="bi bi-calendar-check me-1"></i>My Appointments
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-user-doctors" data-bs-toggle="tab" data-bs-target="#pane-user-doctors"
+                    type="button" role="tab">
+                    <i class="bi bi-person-badge me-1"></i>Doctors
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-user-medicalrecords" data-bs-toggle="tab"
+                    data-bs-target="#pane-user-medicalrecords" type="button" role="tab">
+                    <i class="bi bi-file-medical me-1"></i>Medical Records
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-user-profile" data-bs-toggle="tab" data-bs-target="#pane-user-profile"
+                    type="button" role="tab">
+                    <i class="bi bi-person-circle me-1"></i>Profile
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-user-notifications" data-bs-toggle="tab"
+                    data-bs-target="#pane-user-notifications" type="button" role="tab">
+                    <i class="bi bi-bell me-1"></i>Notifications
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content border border-top-0 bg-white p-3" id="userTabsContent">
+            <!-- Dashboard -->
+            <div class="tab-pane fade show active" id="pane-user-dashboard" role="tabpanel">
+                <h5 class="mb-3"><i class="bi bi-person-circle me-2"></i>Personal Overview</h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header"><i class="bi bi-info-circle me-1"></i>Personal Info</div>
+                            <div class="card-body">
+                                <p class="mb-1"><strong>Name:</strong> <span id="userDashName">-</span></p>
+                                <p class="mb-1"><strong>Email:</strong> <span id="userDashEmail">-</span></p>
+                                <p class="mb-0"><strong>Phone:</strong> <span id="userDashPhone">-</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header"><i class="bi bi-calendar-event me-1"></i>Upcoming Appointments
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted small">Your next appointments will appear here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Appointments -->
+            <div class="tab-pane fade" id="pane-user-appointments" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5><i class="bi bi-calendar-check me-2"></i>My Appointments</h5>
+                    <button class="btn btn-sm btn-primary" id="btnNewAppointment">
+                        <i class="bi bi-plus-circle me-1"></i>New Appointment
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th style="width: 100px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Doctors -->
+            <div class="tab-pane fade" id="pane-user-doctors" role="tabpanel">
+                <h5 class="mb-3"><i class="bi bi-person-badge me-2"></i>Available Doctors</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Specialty</th>
+                                <th>Room</th>
+                                <th>Experience</th>
+                                <th style="width: 100px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Medical Records -->
+            <div class="tab-pane fade" id="pane-user-medicalrecords" role="tabpanel">
+                <h5 class="mb-3"><i class="bi bi-file-medical me-2"></i>My Medical Records</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Diagnosis</th>
+                                <th style="width: 100px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <div class="tab-pane fade" id="pane-user-profile" role="tabpanel">
+                <h5 class="mb-3"><i class="bi bi-person-circle me-2"></i>My Profile</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full name</label>
+                        <input type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Phone</label>
+                        <input type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Change password</label>
+                        <input type="password" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="bi bi-save me-1"></i>Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="tab-pane fade" id="pane-user-notifications" role="tabpanel">
+                <h5 class="mb-3"><i class="bi bi-bell me-2"></i>Notifications</h5>
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">Appointment Reminder</div>
+                            You have an upcoming appointment tomorrow.
+                        </div>
+                        <span class="badge bg-primary rounded-pill">1d</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Appointment Modal -->
+    <div class="modal fade" id="modalNewAppointment" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">New Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Select Doctor *</label>
+                        <select id="newAppDoctor" class="form-select" required>
+                            <option value="">Choose a doctor...</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date *</label>
+                        <input type="date" id="newAppDate" class="form-control" required>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="button" class="btn btn-outline-primary" id="btnCheckSlots">
+                            Check Availability
+                        </button>
+                    </div>
+                    <div class="mb-3" id="divSlots" style="display:none;">
+                        <label class="form-label">Available Slots *</label>
+                        <select id="newAppSlot" class="form-select" required>
+                            <option value="">Select a time slot...</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason / Notes</label>
+                        <textarea id="newAppReason" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="btnSaveAppointment" disabled>Book
+                        Appointment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/app.js"></script>
+    <script src="/js/patient/shared.js"></script>
+    <script src="/js/patient/dashboard.js"></script>
+    <script src="/js/patient/appointments.js"></script>
+    <script src="/js/patient/doctors.js"></script>
+    <script src="/js/patient/medicalRecords.js"></script>
+    <script src="/js/patient/profile.js"></script>
+    <script src="/js/patient/init.js"></script>
+</body>
+
+</html>
